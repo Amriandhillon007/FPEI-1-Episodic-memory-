@@ -1,0 +1,63 @@
+{
+  "dataset": "FPEI-CLM-Syn",
+  "dataset_version": "0.2.0",
+  "seed": 20261109,
+  "partitions": {
+    "pilot": {
+      "episodes": 500,
+      "raw_episodes_file": "data/raw_episodes/pilot.jsonl",
+      "fragments_file": "data/fragments/pilot.jsonl",
+      "ground_truth_file": "data/ground_truth/pilot.jsonl",
+      "scenario_template_prefix": "PILOT-TPL-"
+    },
+    "development": {
+      "episodes": 10000,
+      "raw_episodes_file": "data/raw_episodes/development.jsonl",
+      "fragments_file": "data/fragments/development.jsonl",
+      "ground_truth_file": "data/ground_truth/development.jsonl",
+      "scenario_template_prefix": "DEVELOPMENT-TPL-"
+    },
+    "validation": {
+      "episodes": 5000,
+      "raw_episodes_file": "data/raw_episodes/validation.jsonl",
+      "fragments_file": "data/fragments/validation.jsonl",
+      "ground_truth_file": "data/ground_truth/validation.jsonl",
+      "scenario_template_prefix": "VALIDATION-TPL-"
+    },
+    "test": {
+      "episodes": 50000,
+      "raw_episodes_file": "data/raw_episodes/test.jsonl",
+      "fragments_file": "data/fragments/test.jsonl",
+      "ground_truth_file": "data/ground_truth/test.jsonl",
+      "scenario_template_prefix": "TEST-TPL-"
+    }
+  },
+  "total_episodes": 65500,
+  "records_per_episode": {
+    "raw_episodes": 1,
+    "fragment_inputs": 1,
+    "ground_truth": 1
+  },
+  "generation_policy": {
+    "source_records_copied": false,
+    "ground_truth_separate": true,
+    "scenario_instance_ids_disjoint": true,
+    "generator_rule_families_partitioned": false,
+    "fragment_count_and_missingness_crossed": true,
+    "one_fragment_per_distinct_event_fact": true
+  },
+  "crossed_factor_levels": {
+    "fragment_count": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "missing_rate_target": [
+      0.0,
+      0.1,
+      0.3,
+      0.5
+    ]
+  }
+}
