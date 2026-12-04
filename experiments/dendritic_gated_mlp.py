@@ -355,3 +355,15 @@ def build_medium_network(
         gate_mode=gate_mode,
     )
     return DendriticGatedMLP(config)
+
+
+def build_cifar100_network(
+    *,
+    gate_mode: GateMode | str = GateMode.STRAIGHT_THROUGH,
+) -> DendriticGatedMLP:
+    """Build the medium MLP for 32x32 RGB images and 100 CIFAR classes."""
+    return build_medium_network(
+        input_features=3 * 32 * 32,
+        output_classes=100,
+        gate_mode=gate_mode,
+    )
